@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShredShop - Игровой маркетплейс</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --dark: #2d3436;
+            --light: #dfe6e9;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #e17055;
+            --card-bg: #ffffff;
+            --sidebar-bg: #34495e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+        
+        .balance {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--dark);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1e272e;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #00a085;
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 26, 46, 0.9), rgba(22, 33, 62, 0.9)), 
+                        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background: var(--sidebar-bg);
+            border-radius: 12px;
+            padding: 20px;
+            color: white;
+            height: fit-content;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .sidebar h3 {
+            margin-bottom: 20px;
+            color: var(--secondary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+        }
+        
+        .sidebar li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+        
+        .sidebar a:hover, .sidebar a.active {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .product-image {
+            height: 180px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-content {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .product-seller {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .rating {
+            color: var(--warning);
+        }
+        
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Page Sections */
+        .page-section {
+            display: none;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        
+        .page-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+        
+        /* Sellers Grid */
+        .sellers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .seller-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .seller-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .seller-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .seller-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        /* Ratings Table */
+        .ratings-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .ratings-table th,
+        .ratings-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .ratings-table th {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .ratings-table tr:hover {
+            background: #f9f9f9;
+        }
+        
+        /* Support Tickets */
+        .tickets-list {
+            margin-top: 20px;
+        }
+        
+        .ticket {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .ticket-status {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .status-open {
+            background: #ffeaa7;
+            color: #e17055;
+        }
+        
+        .status-closed {
+            background: #55efc4;
+            color: #00b894;
+        }
+        
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .modal-header {
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Chat Modal */
+        .chat-modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .chat-sidebar {
+            width: 250px;
+            background: var(--sidebar-bg);
+            color: white;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .chat-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-header {
+            padding: 15px 20px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f5f7fa;
+            max-height: 400px;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            max-width: 80%;
+        }
+        
+        .message.sent {
+            margin-left: auto;
+            text-align: right;
+        }
+        
+        .message-content {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 18px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+        }
+        
+        .message.sent .message-content {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .chat-input {
+            padding: 15px 20px;
+            background: white;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            outline: none;
+        }
+        
+        /* Forms */
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            margin: 50px auto;
+        }
+        
+        .form-container h2 {
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        /* Dashboard */
+        .dashboard {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            color: white;
+            z-index: 1001;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transform: translateX(150%);
+            transition: transform 0.3s;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background: var(--success);
+        }
+        
+        .notification.error {
+            background: var(--danger);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #b8b8e6;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #2a2a4a;
+            color: #8888cc;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .chat-modal-content {
+                flex-direction: column;
+                height: 90vh;
+            }
+            
+            .chat-sidebar {
+                width: 100%;
+                max-height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-gamepad"></i></div>
+                    <h1>ShredShop</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="home">Главная</a></li>
+                        <li><a href="#" class="nav-link" data-page="shop">Магазин</a></li>
+                        <li><a href="#" class="nav-link" data-page="sellers">Продавцы</a></li>
+                        <li><a href="#" class="nav-link" data-page="ratings">Рейтинги</a></li>
+                        <li><a href="#" class="nav-link" data-page="support">Поддержка</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions" id="userActions">
+                    <a href="#" class="btn btn-outline" id="loginBtn">Войти</a>
+                    <a href="#" class="btn btn-primary" id="registerBtn">Регистрация</a>
+                </div>
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <span id="userName">Пользователь</span>
+                    <div class="balance">$<span id="userBalance">0</span></div>
+                    <a href="#" class="btn btn-outline btn-small" id="addFundsBtn">Пополнить</a>
+                    <a href="#" class="btn btn-outline btn-small" id="logoutBtn">Выйти</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home-hero">
+        <div class="container">
+            <h2>Игровой маркетплейс ShredShop</h2>
+            <p>Покупайте и продавайте игровые товары, аккаунты, услуги и многое другое. Безопасные сделки, система рейтингов и чат с продавцами.</p>
+            <a href="#" class="btn btn-primary" id="startShoppingBtn">Начать покупки</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Home Page -->
+        <div class="main-content page-section active" id="home-page">
+            <aside class="sidebar">
+                <h3>Категории</h3>
+                <ul>
+                    <li><a href="#" class="active category-filter" data-category="all"><i class="fas fa-gamepad"></i> Все товары</a></li>
+                    <li><a href="#" class="category-filter" data-category="accounts"><i class="fas fa-user-circle"></i> Игровые аккаунты</a></li>
+                    <li><a href="#" class="category-filter" data-category="currency"><i class="fas fa-coins"></i> Игровая валюта</a></li>
+                    <li><a href="#" class="category-filter" data-category="items"><i class="fas fa-toolbox"></i> Предметы и снаряжение</a></li>
+                    <li><a href="#" class="category-filter" data-category="services"><i class="fas fa-user-tie"></i> Услуги буста</a></li>
+                    <li><a href="#" class="category-filter" data-category="keys"><i class="fas fa-ticket-alt"></i> Ключи и коды</a></li>
+                </ul>
+                
+                <h3 style="margin-top: 30px;">Фильтры</h3>
+                <ul>
+                    <li><a href="#" class="sort-filter" data-sort="price-asc"><i class="fas fa-dollar-sign"></i> Цена: Низкая → Высокая</a></li>
+                    <li><a href="#" class="sort-filter" data-sort="price-desc"><i class="fas fa-dollar-sign"></i> Цена: Высокая → Низкая</a></li>
+                    <li><a href="#" class="sort-filter" data-sort="rating"><i class="fas fa-star"></i> Высокий рейтинг</a></li>
+                </ul>
+            </aside>
+
+            <!-- Products Grid -->
+            <main>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 style="color: white;">Популярные товары</h2>
+                    <button class="btn btn-primary" id="addProductBtn" style="display: none;">Добавить товар</button>
+                </div>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded here dynamically -->
+                </div>
+            </main>
+        </div>
+
+        <!-- Shop Page -->
+        <div class="page-section" id="shop-page">
+            <h2 class="page-title">Магазин - Все товары</h2>
+            <div class="products-grid" id="shop-products">
+                <!-- Shop products will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Sellers Page -->
+        <div class="page-section" id="sellers-page">
+            <h2 class="page-title">Наши продавцы</h2>
+            <p>Топ проверенные продавцы с лучшими рейтингами и отзывами</p>
+            
+            <div class="sellers-grid" id="sellers-grid">
+                <!-- Sellers will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Ratings Page -->
+        <div class="page-section" id="ratings-page">
+            <h2 class="page-title">Рейтинги и отзывы</h2>
+            <p>Обзоры и оценки наших пользователей</p>
+            
+            <table class="ratings-table">
+                <thead>
+                    <tr>
+                        <th>Пользователь</th>
+                        <th>Рейтинг</th>
+                        <th>Отзыв</th>
+                        <th>Дата</th>
+                    </tr>
+                </thead>
+                <tbody id="ratings-table-body">
+                    <!-- Ratings will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Support Page -->
+        <div class="page-section" id="support-page">
+            <h2 class="page-title">Центр поддержки</h2>
+            <p>Мы всегда готовы помочь вам с любыми вопросами</p>
+            
+            <div class="form-group">
+                <label for="support-subject">Тема обращения</label>
+                <input type="text" id="support-subject" placeholder="Введите тему обращения">
+            </div>
+            
+            <div class="form-group">
+                <label for="support-message">Сообщение</label>
+                <textarea id="support-message" rows="5" placeholder="Опишите вашу проблему или вопрос"></textarea>
+            </div>
+            
+            <button class="btn btn-primary" id="submit-ticket">Отправить обращение</button>
+            
+            <div class="tickets-list" id="tickets-list">
+                <h3 style="margin: 30px 0 15px;">Мои обращения</h3>
+                <!-- Tickets will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Вход в аккаунт</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="Введите ваш email">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Пароль</label>
+                    <input type="password" id="loginPassword" placeholder="Введите пароль">
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" id="loginSubmitBtn">Войти</button>
+                <p style="text-align: center; margin-top: 15px;">
+                    Нет аккаунта? <a href="#" id="goToRegister">Зарегистрироваться</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Регистрация</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="registerName">Имя пользователя</label>
+                    <input type="text" id="registerName" placeholder="Введите имя пользователя">
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" placeholder="Введите ваш email">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Пароль</label>
+                    <input type="password" id="registerPassword" placeholder="Введите пароль">
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Подтвердите пароль</label>
+                    <input type="password" id="registerConfirmPassword" placeholder="Подтвердите пароль">
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" id="registerSubmitBtn">Зарегистрироваться</button>
+                <p style="text-align: center; margin-top: 15px;">
+                    Уже есть аккаунт? <a href="#" id="goToLogin">Войти</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Funds Modal -->
+    <div class="modal" id="addFundsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Пополнение баланса</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="fundsAmount">Сумма пополнения ($)</label>
+                    <input type="number" id="fundsAmount" placeholder="Введите сумму" min="1" max="1000">
+                </div>
+                <div class="form-group">
+                    <label for="paymentMethod">Способ оплаты</label>
+                    <select id="paymentMethod">
+                        <option value="card">Банковская карта</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="crypto">Криптовалюта</option>
+                    </select>
+                </div>
+                <button class="btn btn-success" style="width: 100%;" id="addFundsSubmitBtn">Пополнить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal" id="addProductModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Добавить товар</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="productTitle">Название товара</label>
+                    <input type="text" id="productTitle" placeholder="Введите название товара">
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Описание товара</label>
+                    <textarea id="productDescription" placeholder="Введите описание товара" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Цена ($)</label>
+                    <input type="number" id="productPrice" placeholder="Введите цену" min="0.01" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">Категория</label>
+                    <select id="productCategory">
+                        <option value="accounts">Игровые аккаунты</option>
+                        <option value="currency">Игровая валюта</option>
+                        <option value="items">Предметы и снаряжение</option>
+                        <option value="services">Услуги буста</option>
+                        <option value="keys">Ключи и коды</option>
+                    </select>
+                </div>
+                <button class="btn btn-success" style="width: 100%;" id="addProductSubmitBtn">Добавить товар</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Modal -->
+    <div class="modal" id="chatModal">
+        <div class="chat-modal-content">
+            <div class="chat-sidebar">
+                <h3>Чаты</h3>
+                <ul id="chatList">
+                    <!-- Chat list will be populated dynamically -->
+                </ul>
+            </div>
+            <div class="chat-main">
+                <div class="chat-header">
+                    <div>
+                        <h3 id="chatSellerName">Продавец</h3>
+                        <span id="chatStatus">онлайн</span>
+                    </div>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be populated dynamically -->
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Введите сообщение...">
+                    <button class="btn btn-primary" id="sendMessageBtn">Отправить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>О ShredShop</h3>
+                    <p>ShredShop - безопасная площадка для покупки и продажи игровых товаров и услуг с 2023 года.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Полезные ссылки</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Правила использования</a></li>
+                        <li><a href="#">Безопасность сделок</a></li>
+                        <li><a href="#">Частые вопросы</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Поддержка</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Центр поддержки</a></li>
+                        <li><a href="#">Сообщить о проблеме</a></li>
+                        <li><a href="#">Статус системы</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ShredShop. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data storage
+        let users = JSON.parse(localStorage.getItem('shredshop_users')) || [];
+        let products = JSON.parse(localStorage.getItem('shredshop_products')) || [];
+        let chats = JSON.parse(localStorage.getItem('shredshop_chats')) || [];
+        let tickets = JSON.parse(localStorage.getItem('shredshop_tickets')) || [];
+        let ratings = JSON.parse(localStorage.getItem('shredshop_ratings')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('shredshop_currentUser')) || null;
+        let currentChat = null;
+        let currentPage = 'home';
+
+        // Initialize with sample data if empty
+        if (products.length === 0) {
+            products = [
+                {
+                    id: 1,
+                    title: "Аккаунт Destiny 2",
+                    description: "Аккаунт с полным доступом ко всем DLC и эксклюзивным предметам",
+                    price: 49.99,
+                    category: "accounts",
+                    seller: "GameMaster",
+                    rating: 4.9,
+                    icon: "fas fa-ghost"
+                },
+                {
+                    id: 2,
+                    title: "1000 WoW Gold",
+                    description: "Мгновенная доставка золота на ваш сервер",
+                    price: 12.99,
+                    category: "currency",
+                    seller: "GoldKing",
+                    rating: 4.7,
+                    icon: "fab fa-bitcoin"
+                },
+                {
+                    id: 3,
+                    title: "Буст до Diamond",
+                    description: "Повышение ранга в Valorant до Diamond с гарантией",
+                    price: 89.99,
+                    category: "services",
+                    seller: "ProGamer",
+                    rating: 5.0,
+                    icon: "fas fa-medal"
+                },
+                {
+                    id: 4,
+                    title: "Steam ключ Cyberpunk 2077",
+                    description: "Официальный ключ активации в Steam",
+                    price: 39.99,
+                    category: "keys",
+                    seller: "KeyDealer",
+                    rating: 4.8,
+                    icon: "fas fa-key"
+                },
+                {
+                    id: 5,
+                    title: "Legendary Sword Skyrim",
+                    description: "Уникальный меч с максимальным уроном",
+                    price: 24.99,
+                    category: "items",
+                    seller: "ItemHunter",
+                    rating: 4.5,
+                    icon: "fas fa-gem"
+                },
+                {
+                    id: 6,
+                    title: "Аккаунт Fortnite",
+                    description: "Аккаунт с редкими скинами и бэкбленноами",
+                    price: 65.99,
+                    category: "accounts",
+                    seller: "SkinMaster",
+                    rating: 4.6,
+                    icon: "fas fa-ghost"
+                }
+            ];
+            localStorage.setItem('shredshop_products', JSON.stringify(products));
+        }
+
+        if (users.length === 0) {
+            users = [
+                {
+                    id: 1,
+                    name: "GameMaster",
+                    email: "gamemaster@example.com",
+                    password: "password123",
+                    balance: 150.50,
+                    isSeller: true,
+                    rating: 4.9,
+                    sales: 142,
+                    joinDate: "2022-03-15"
+                },
+                {
+                    id: 2,
+                    name: "GoldKing",
+                    email: "goldking@example.com",
+                    password: "password123",
+                    balance: 320.75,
+                    isSeller: true,
+                    rating: 4.7,
+                    sales: 89,
+                    joinDate: "2022-07-22"
+                },
+                {
+                    id: 3,
+                    name: "ProGamer",
+                    email: "progamer@example.com",
+                    password: "password123",
+                    balance: 210.25,
+                    isSeller: true,
+                    rating: 5.0,
+                    sales: 67,
+                    joinDate: "2023-01-10"
+                },
+                {
+                    id: 4,
+                    name: "KeyDealer",
+                    email: "keydealer@example.com",
+                    password: "password123",
+                    balance: 180.00,
+                    isSeller: true,
+                    rating: 4.8,
+                    sales: 203,
+                    joinDate: "2021-11-05"
+                }
+            ];
+            localStorage.setItem('shredshop_users', JSON.stringify(users));
+        }
+
+        if (ratings.length === 0) {
+            ratings = [
+                {
+                    id: 1,
+                    user: "Игрок123",
+                    rating: 5,
+                    review: "Отличный продавец! Товар доставлен мгновенно.",
+                    date: "2023-10-15"
+                },
+                {
+                    id: 2,
+                    user: "ГеймерПро",
+                    rating: 4,
+                    review: "Хороший сервис, но можно улучшить поддержку.",
+                    date: "2023-10-12"
+                },
+                {
+                    id: 3,
+                    user: "КиберВоин",
+                    rating: 5,
+                    review: "Лучшая площадка для покупки игровых товаров!",
+                    date: "2023-10-08"
+                },
+                {
+                    id: 4,
+                    user: "Стримерка",
+                    rating: 4,
+                    review: "Удобный интерфейс, много товаров.",
+                    date: "2023-10-05"
+                }
+            ];
+            localStorage.setItem('shredshop_ratings', JSON.stringify(ratings));
+        }
+
+        // DOM Elements
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const addFundsBtn = document.getElementById('addFundsBtn');
+        const addProductBtn = document.getElementById('addProductBtn');
+        const startShoppingBtn = document.getElementById('startShoppingBtn');
+        const userActions = document.getElementById('userActions');
+        const userInfo = document.getElementById('userInfo');
+        const userName = document.getElementById('userName');
+        const userBalance = document.getElementById('userBalance');
+        const productsGrid = document.getElementById('productsGrid');
+        const shopProducts = document.getElementById('shop-products');
+        const sellersGrid = document.getElementById('sellers-grid');
+        const ratingsTableBody = document.getElementById('ratings-table-body');
+        const ticketsList = document.getElementById('tickets-list');
+        const submitTicketBtn = document.getElementById('submit-ticket');
+        const notification = document.getElementById('notification');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pageSections = document.querySelectorAll('.page-section');
+        const homeHero = document.getElementById('home-hero');
+
+        // Modals
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const addFundsModal = document.getElementById('addFundsModal');
+        const addProductModal = document.getElementById('addProductModal');
+        const chatModal = document.getElementById('chatModal');
+
+        // Close buttons
+        const closeButtons = document.querySelectorAll('.close-modal');
+
+        // Form buttons
+        const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+        const registerSubmitBtn = document.getElementById('registerSubmitBtn');
+        const addFundsSubmitBtn = document.getElementById('addFundsSubmitBtn');
+        const addProductSubmitBtn = document.getElementById('addProductSubmitBtn');
+        const sendMessageBtn = document.getElementById('sendMessageBtn');
+
+        // Navigation links
+        const goToRegister = document.getElementById('goToRegister');
+        const goToLogin = document.getElementById('goToLogin');
+
+        // Chat elements
+        const chatList = document.getElementById('chatList');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const chatSellerName = document.getElementById('chatSellerName');
+
+        // Filter elements
+        const categoryFilters = document.querySelectorAll('.category-filter');
+        const sortFilters = document.querySelectorAll('.sort-filter');
+
+        // Initialize the app
+        function initApp() {
+            updateUI();
+            renderProducts();
+            setupEventListeners();
+            loadSellers();
+            loadRatings();
+            loadTickets();
+        }
+
+        // Update UI based on authentication state
+        function updateUI() {
+            if (currentUser) {
+                userActions.style.display = 'none';
+                userInfo.style.display = 'flex';
+                addProductBtn.style.display = currentUser.isSeller ? 'block' : 'none';
+                userName.textContent = currentUser.name;
+                userBalance.textContent = currentUser.balance.toFixed(2);
+            } else {
+                userActions.style.display = 'flex';
+                userInfo.style.display = 'none';
+                addProductBtn.style.display = 'none';
+            }
+        }
+
+        // Navigation functions
+        function navigateTo(page) {
+            currentPage = page;
+            
+            // Hide all pages and remove active class from nav links
+            pageSections.forEach(section => section.classList.remove('active'));
+            navLinks.forEach(link => link.classList.remove('active'));
+            homeHero.style.display = 'none';
+            
+            // Show selected page and set active nav link
+            document.getElementById(`${page}-page`).classList.add('active');
+            document.querySelector(`.nav-link[data-page="${page}"]`).classList.add('active');
+            
+            // Show hero only on home page
+            if (page === 'home') {
+                homeHero.style.display = 'block';
+            }
+            
+            // Load page-specific content
+            switch(page) {
+                case 'shop':
+                    renderShopProducts();
+                    break;
+                case 'sellers':
+                    loadSellers();
+                    break;
+                case 'ratings':
+                    loadRatings();
+                    break;
+                case 'support':
+                    loadTickets();
+                    break;
+            }
+        }
+
+        // Render products to the grid
+        function renderProducts(filteredProducts = products) {
+            productsGrid.innerHTML = '';
+            
+            filteredProducts.forEach(product => {
+                const productCard = createProductCard(product);
+                productsGrid.appendChild(productCard);
+            });
+
+            // Add event listeners to dynamically created buttons
+            attachProductEventListeners();
+        }
+
+        // Render products for shop page
+        function renderShopProducts() {
+            shopProducts.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = createProductCard(product);
+                shopProducts.appendChild(productCard);
+            });
+
+            attachProductEventListeners();
+        }
+
+        // Create product card element
+        function createProductCard(product) {
+            const productCard = document.createElement('div');
+            productCard.className = 'product-card';
+            productCard.innerHTML = `
+                <div class="product-image">
+                    <i class="${product.icon}"></i>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">${product.title}</h3>
+                    <div class="product-seller">
+                        <i class="fas fa-user"></i>
+                        <span>${product.seller}</span>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> ${product.rating}
+                        </div>
+                    </div>
+                    <p>${product.description}</p>
+                    <div class="product-price">$${product.price.toFixed(2)}</div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-small buy-btn" data-id="${product.id}">Купить</button>
+                        <button class="btn btn-outline btn-small chat-btn" data-seller="${product.seller}">Чат</button>
+                    </div>
+                </div>
+            `;
+            return productCard;
+        }
+
+        // Attach event listeners to product buttons
+        function attachProductEventListeners() {
+            document.querySelectorAll('.buy-btn').forEach(btn => {
+                btn.addEventListener('click', handleBuy);
+            });
+            
+            document.querySelectorAll('.chat-btn').forEach(btn => {
+                btn.addEventListener('click', handleChat);
+            });
+        }
+
+        // Load sellers for sellers page
+        function loadSellers() {
+            sellersGrid.innerHTML = '';
+            
+            const sellers = users.filter(user => user.isSeller);
+            
+            sellers.forEach(seller => {
+                const sellerCard = document.createElement('div');
+                sellerCard.className = 'seller-card';
+                sellerCard.innerHTML = `
+                    <div class="seller-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>${seller.name}</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i> ${seller.rating} / 5
+                    </div>
+                    <p>Продавец с ${new Date(seller.joinDate).getFullYear()} года</p>
+                    <div class="seller-stats">
+                        <div class="stat">
+                            <div class="stat-value">${seller.sales}</div>
+                            <div class="stat-label">Продаж</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">${seller.balance}</div>
+                            <div class="stat-label">Баланс</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-small" style="margin-top: 15px;" data-seller="${seller.name}">Написать</button>
+                `;
+                sellersGrid.appendChild(sellerCard);
+            });
+
+            // Add event listeners to seller buttons
+            document.querySelectorAll('.seller-card .btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const sellerName = e.target.getAttribute('data-seller');
+                    if (!currentUser) {
+                        showNotification('Войдите в систему для общения с продавцами', 'error');
+                        openModal(loginModal);
+                        return;
+                    }
+                    currentChat = sellerName;
+                    chatSellerName.textContent = sellerName;
+                    openChatWithSeller(sellerName);
+                });
+            });
+        }
+
+        // Load ratings for ratings page
+        function loadRatings() {
+            ratingsTableBody.innerHTML = '';
+            
+            ratings.forEach(rating => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${rating.user}</td>
+                    <td>
+                        <div class="rating">
+                            ${'★'.repeat(rating.rating)}${'☆'.repeat(5-rating.rating)}
+                        </div>
+                    </td>
+                    <td>${rating.review}</td>
+                    <td>${rating.date}</td>
+                `;
+                ratingsTableBody.appendChild(row);
+            });
+        }
+
+        // Load tickets for support page
+        function loadTickets() {
+            ticketsList.innerHTML = '';
+            
+            const userTickets = currentUser ? 
+                tickets.filter(ticket => ticket.userId === currentUser.id) : [];
+            
+            if (userTickets.length === 0) {
+                ticketsList.innerHTML = '<p>У вас пока нет обращений в поддержку.</p>';
+                return;
+            }
+            
+            userTickets.forEach(ticket => {
+                const ticketElement = document.createElement('div');
+                ticketElement.className = 'ticket';
+                ticketElement.innerHTML = `
+                    <div class="ticket-header">
+                        <strong>${ticket.subject}</strong>
+                        <span class="ticket-status status-${ticket.status}">${ticket.status === 'open' ? 'Открыт' : 'Закрыт'}</span>
+                    </div>
+                    <p>${ticket.message}</p>
+                    <div style="font-size: 0.9rem; color: #666; margin-top: 10px;">
+                        Создано: ${ticket.date}
+                    </div>
+                `;
+                ticketsList.appendChild(ticketElement);
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = e.target.getAttribute('data-page');
+                    navigateTo(page);
+                });
+            });
+
+            // Modal open buttons
+            loginBtn.addEventListener('click', () => openModal(loginModal));
+            registerBtn.addEventListener('click', () => openModal(registerModal));
+            addFundsBtn.addEventListener('click', () => openModal(addFundsModal));
+            addProductBtn.addEventListener('click', () => openModal(addProductModal));
+            startShoppingBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                navigateTo('shop');
+            });
+
+            // Close buttons
+            closeButtons.forEach(btn => {
+                btn.addEventListener('click', closeAllModals);
+            });
+
+            // Form submissions
+            loginSubmitBtn.addEventListener('click', handleLogin);
+            registerSubmitBtn.addEventListener('click', handleRegister);
+            addFundsSubmitBtn.addEventListener('click', handleAddFunds);
+            addProductSubmitBtn.addEventListener('click', handleAddProduct);
+            sendMessageBtn.addEventListener('click', handleSendMessage);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleSendMessage();
+            });
+
+            // Support ticket submission
+            submitTicketBtn.addEventListener('click', handleSubmitTicket);
+
+            // Navigation between modals
+            goToRegister.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeAllModals();
+                openModal(registerModal);
+            });
+            
+            goToLogin.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeAllModals();
+                openModal(loginModal);
+            });
+
+            // Logout
+            logoutBtn.addEventListener('click', handleLogout);
+
+            // Filters
+            categoryFilters.forEach(filter => {
+                filter.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const category = e.target.getAttribute('data-category');
+                    filterProducts(category);
+                    
+                    // Update active state
+                    categoryFilters.forEach(f => f.classList.remove('active'));
+                    e.target.classList.add('active');
+                });
+            });
+
+            sortFilters.forEach(filter => {
+                filter.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const sort = e.target.getAttribute('data-sort');
+                    sortProducts(sort);
+                });
+            });
+        }
+
+        // Modal functions
+        function openModal(modal) {
+            closeAllModals();
+            modal.style.display = 'flex';
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.style.display = 'none';
+            });
+        }
+
+        // Authentication functions
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                showNotification('Заполните все поля', 'error');
+                return;
+            }
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('shredshop_currentUser', JSON.stringify(currentUser));
+                updateUI();
+                closeAllModals();
+                showNotification(`Добро пожаловать, ${user.name}!`, 'success');
+                loadTickets();
+            } else {
+                showNotification('Неверный email или пароль', 'error');
+            }
+        }
+
+        function handleRegister() {
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            
+            if (!name || !email || !password || !confirmPassword) {
+                showNotification('Заполните все поля', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showNotification('Пароли не совпадают', 'error');
+                return;
+            }
+            
+            if (users.find(u => u.email === email)) {
+                showNotification('Пользователь с таким email уже существует', 'error');
+                return;
+            }
+            
+            const newUser = {
+                id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1,
+                name,
+                email,
+                password,
+                balance: 0,
+                isSeller: false,
+                rating: 0,
+                sales: 0,
+                joinDate: new Date().toISOString().split('T')[0]
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('shredshop_users', JSON.stringify(users));
+            
+            currentUser = newUser;
+            localStorage.setItem('shredshop_currentUser', JSON.stringify(currentUser));
+            
+            updateUI();
+            closeAllModals();
+            showNotification(`Регистрация успешна! Добро пожаловать, ${name}!`, 'success');
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('shredshop_currentUser');
+            updateUI();
+            showNotification('Вы вышли из системы', 'success');
+        }
+
+        // Balance functions
+        function handleAddFunds() {
+            const amount = parseFloat(document.getElementById('fundsAmount').value);
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            
+            if (!amount || amount <= 0) {
+                showNotification('Введите корректную сумму', 'error');
+                return;
+            }
+            
+            currentUser.balance += amount;
+            
+            // Update user in storage
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex].balance = currentUser.balance;
+                localStorage.setItem('shredshop_users', JSON.stringify(users));
+                localStorage.setItem('shredshop_currentUser', JSON.stringify(currentUser));
+            }
+            
+            updateUI();
+            closeAllModals();
+            showNotification(`Баланс пополнен на $${amount.toFixed(2)}`, 'success');
+        }
+
+        // Product functions
+        function handleAddProduct() {
+            const title = document.getElementById('productTitle').value;
+            const description = document.getElementById('productDescription').value;
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const category = document.getElementById('productCategory').value;
+            
+            if (!title || !description || !price || price <= 0) {
+                showNotification('Заполните все поля корректно', 'error');
+                return;
+            }
+            
+            const icons = {
+                accounts: 'fas fa-ghost',
+                currency: 'fab fa-bitcoin',
+                items: 'fas fa-gem',
+                services: 'fas fa-medal',
+                keys: 'fas fa-key'
+            };
+            
+            const newProduct = {
+                id: products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1,
+                title,
+                description,
+                price,
+                category,
+                seller: currentUser.name,
+                rating: 5.0,
+                icon: icons[category] || 'fas fa-gamepad'
+            };
+            
+            products.push(newProduct);
+            localStorage.setItem('shredshop_products', JSON.stringify(products));
+            
+            // Make user a seller if they aren't already
+            if (!currentUser.isSeller) {
+                currentUser.isSeller = true;
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users[userIndex].isSeller = true;
+                    localStorage.setItem('shredshop_users', JSON.stringify(users));
+                    localStorage.setItem('shredshop_currentUser', JSON.stringify(currentUser));
+                }
+            }
+            
+            updateUI();
+            renderProducts();
+            closeAllModals();
+            showNotification('Товар успешно добавлен!', 'success');
+        }
+
+        function handleBuy(e) {
+            if (!currentUser) {
+                showNotification('Войдите в систему для покупки товаров', 'error');
+                openModal(loginModal);
+                return;
+            }
+            
+            const productId = parseInt(e.target.getAttribute('data-id'));
+            const product = products.find(p => p.id === productId);
+            
+            if (!product) {
+                showNotification('Товар не найден', 'error');
+                return;
+            }
+            
+            if (currentUser.balance < product.price) {
+                showNotification('Недостаточно средств на балансе', 'error');
+                openModal(addFundsModal);
+                return;
+            }
+            
+            // Process purchase
+            currentUser.balance -= product.price;
+            
+            // Update user in storage
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex].balance = currentUser.balance;
+                localStorage.setItem('shredshop_users', JSON.stringify(users));
+                localStorage.setItem('shredshop_currentUser', JSON.stringify(currentUser));
+            }
+            
+            updateUI();
+            showNotification(`Покупка "${product.title}" успешно завершена!`, 'success');
+        }
+
+        // Chat functions
+        function handleChat(e) {
+            if (!currentUser) {
+                showNotification('Войдите в систему для общения с продавцами', 'error');
+                openModal(loginModal);
+                return;
+            }
+            
+            const sellerName = e.target.getAttribute('data-seller');
+            openChatWithSeller(sellerName);
+        }
+
+        function openChatWithSeller(sellerName) {
+            currentChat = sellerName;
+            chatSellerName.textContent = sellerName;
+            
+            // Load or create chat
+            let chat = chats.find(c => c.userId === currentUser.id && c.seller === sellerName);
+            
+            if (!chat) {
+                chat = {
+                    id: chats.length > 0 ? Math.max(...chats.map(c => c.id)) + 1 : 1,
+                    userId: currentUser.id,
+                    seller: sellerName,
+                    messages: [
+                        {
+                            sender: sellerName,
+                            text: `Здравствуйте! Чем могу помочь с товаром?`,
+                            timestamp: new Date().toISOString()
+                        }
+                    ]
+                };
+                chats.push(chat);
+                localStorage.setItem('shredshop_chats', JSON.stringify(chats));
+            }
+            
+            renderChat(chat);
+            openModal(chatModal);
+        }
+
+        function renderChat(chat) {
+            // Update chat list
+            chatList.innerHTML = '';
+            const userChats = chats.filter(c => c.userId === currentUser.id);
+            
+            userChats.forEach(c => {
+                const chatItem = document.createElement('li');
+                chatItem.innerHTML = `<a href="#" class="${c.seller === currentChat ? 'active' : ''}" data-seller="${c.seller}"><i class="fas fa-user"></i> ${c.seller}</a>`;
+                chatList.appendChild(chatItem);
+                
+                chatItem.querySelector('a').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    currentChat = c.seller;
+                    chatSellerName.textContent = c.seller;
+                    renderChat(c);
+                    
+                    // Update active state
+                    chatList.querySelectorAll('a').forEach(a => a.classList.remove('active'));
+                    e.target.classList.add('active');
+                });
+            });
+            
+            // Render messages
+            chatMessages.innerHTML = '';
+            chat.messages.forEach(message => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${message.sender === currentUser.name ? 'sent' : 'received'}`;
+                messageDiv.innerHTML = `
+                    <div class="message-content">${message.text}</div>
+                `;
+                chatMessages.appendChild(messageDiv);
+            });
+            
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function handleSendMessage() {
+            const messageText = chatInput.value.trim();
+            
+            if (!messageText) return;
+            
+            // Find current chat
+            const chatIndex = chats.findIndex(c => c.userId === currentUser.id && c.seller === currentChat);
+            
+            if (chatIndex === -1) return;
+            
+            // Add message
+            chats[chatIndex].messages.push({
+                sender: currentUser.name,
+                text: messageText,
+                timestamp: new Date().toISOString()
+            });
+            
+            // Auto-reply after 1 second
+            setTimeout(() => {
+                chats[chatIndex].messages.push({
+                    sender: currentChat,
+                    text: "Спасибо за ваше сообщение! Я свяжусь с вами в ближайшее время.",
+                    timestamp: new Date().toISOString()
+                });
+                
+                localStorage.setItem('shredshop_chats', JSON.stringify(chats));
+                renderChat(chats[chatIndex]);
+            }, 1000);
+            
+            localStorage.setItem('shredshop_chats', JSON.stringify(chats));
+            renderChat(chats[chatIndex]);
+            
+            chatInput.value = '';
+        }
+
+        // Support ticket function
+        function handleSubmitTicket() {
+            if (!currentUser) {
+                showNotification('Войдите в систему для обращения в поддержку', 'error');
+                openModal(loginModal);
+                return;
+            }
+            
+            const subject = document.getElementById('support-subject').value;
+            const message = document.getElementById('support-message').value;
+            
+            if (!subject || !message) {
+                showNotification('Заполните тему и сообщение', 'error');
+                return;
+            }
+            
+            const newTicket = {
+                id: tickets.length > 0 ? Math.max(...tickets.map(t => t.id)) + 1 : 1,
+                userId: currentUser.id,
+                subject,
+                message,
+                status: 'open',
+                date: new Date().toISOString().split('T')[0]
+            };
+            
+            tickets.push(newTicket);
+            localStorage.setItem('shredshop_tickets', JSON.stringify(tickets));
+            
+            document.getElementById('support-subject').value = '';
+            document.getElementById('support-message').value = '';
+            
+            loadTickets();
+            showNotification('Обращение отправлено в поддержку!', 'success');
+        }
+
+        // Filter and sort functions
+        function filterProducts(category) {
+            if (category === 'all') {
+                renderProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                renderProducts(filtered);
+            }
+        }
+
+        function sortProducts(sort) {
+            let sortedProducts = [...products];
+            
+            switch(sort) {
+                case 'price-asc':
+                    sortedProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-desc':
+                    sortedProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'rating':
+                    sortedProducts.sort((a, b) => b.rating - a.rating);
+                    break;
+            }
+            
+            renderProducts(sortedProducts);
+        }
+
+        // Notification function
+        function showNotification(message, type) {
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
